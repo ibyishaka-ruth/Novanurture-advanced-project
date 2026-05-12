@@ -107,8 +107,8 @@ def dashboard(request):
         mood_history = list(all_user_posts.order_by('-created_at')[:7].values_list('mood', flat=True))
         mood_history.reverse() # Chronological
         
-        # Clinical Follow-up Status
-        active_flagged_session = ChatSession.objects.filter(user=request.user, is_flagged_for_doctor=True).first()
+        # Clinical Follow-up Status (Get the absolute latest flagged session to ensure we show the most recent doctor response)
+        active_flagged_session = ChatSession.objects.filter(user=request.user, is_flagged_for_doctor=True).order_by('-started_at').first()
         
         display_name = request.user.username.split('@')[0] if '@' in request.user.username else request.user.username
         placeholder_range = range(7 - len(mood_history))
@@ -148,7 +148,8 @@ def dashboard(request):
 def chat_view(request):
     # Ensure a ChatSession exists for the user
     session, created = ChatSession.objects.get_or_create(user=request.user, assigned_doctor__isnull=True)
-    return render(request, 'support/chat.html', {'session': session})
+    chat_history = ChatMessage.objects.filter(session=session).order_by('timestamp')
+    return render(request, 'support/chat.html', {'session': session, 'chat_history': chat_history})
 
 @login_required
 def reflect(request):
@@ -182,40 +183,76 @@ def post(request):
 
 @csrf_exempt
 @login_required
-def save_post(request):
-    if request.method == 'POST':
-        try:
-            data = json.loads(request.body)
-            post_text = data.get('text')
-            if post_text:
-                # Posts are NOT approved by default
-                post = Post.objects.create(user=request.user, text=post_text, is_approved=False)
-                return JsonResponse({'status': 'success', 'message': 'Post submitted for moderation.'})
-        except Exception as e:
-            return JsonResponse({'status': 'error', 'message': str(e)}, status=400)
-    return JsonResponse({'status': 'error', 'message': 'Invalid request'}, status=400)
-
-@csrf_exempt
-@login_required
 def mind_ai_chat(request):
     if request.method == 'POST':
         try:
             data = json.loads(request.body)
-            user_message = data.get('message', '').lower()
+            original_message = data.get('message', '')
+            user_message = original_message.lower()
             
-            # Simple keyword-based clinical guidance for the demo
-            if 'guide' in user_message or 'what can i do' in user_message or 'help' in user_message:
-                response_text = "I recommend starting with a gentle grounding exercise: take three deep breaths, focusing only on the air entering and leaving your lungs. You might also find it helpful to record a reflection in your journal about what specifically is weighing on you right now. If you feel overwhelmed, please use the 'Request Doctor Review' button so Dr. Mudenge can provide personal guidance."
-            elif 'sad' in user_message or 'depressed' in user_message or 'unhappy' in user_message:
-                response_text = "It sounds like you're carrying a heavy burden today. Remember that it's okay not to be okay. Have you been able to sleep or eat well lately? Sometimes small physical comforts can help ground us when our emotions feel stormy."
-            elif 'anxious' in user_message or 'scared' in user_message or 'stress' in user_message:
-                response_text = "Anxiety can feel like a constant weight. Let's try to focus on the present moment. Can you name three things you can see and two things you can hear right now? This simple practice can help bring you back to the sanctuary of the present."
+            # 1. Strict Health Filter
+            health_keywords = ['sad', 'depressed', 'unhappy', 'cry', 'lonely', 'miserable', 
+                               'anxious', 'scared', 'stress', 'worried', 'panic', 'nervous',
+                               'angry', 'mad', 'frustrated', 'hate', 'annoyed',
+                               'hello', 'hi', 'hey', 'anybody', 'help', 'guide', 'advice', 'how to', 'feel']
+            
+            # If no health keywords are found, the AI remains silent or redirects strictly
+            if not any(k in user_message for k in health_keywords):
+                response_text = "I am specialized strictly in emotional wellness and mental health. I cannot assist with non-health topics, as my purpose is to maintain this sanctuary for your mind. How are you feeling emotionally?"
+            
+            # 2. Clinical Responses (Intense & Varied)
+            if any(k in user_message for k in ['guide', 'what can i do', 'help', 'advice', 'how to']):
+                guides = [
+                    "I recommend starting with a grounding exercise: find 5 things you can see, 4 you can touch, and 3 you can hear. How does your body feel as you do this?",
+                    "Try this: breathe in for 4 seconds, hold for 4, and exhale for 4. It's a clinical technique to reset your nervous system. What do you feel is the biggest obstacle to your peace today?",
+                    "Sometimes the best first step is simply naming the feeling. If you had to give your current emotion a color or a shape, what would it be? Let's explore why that is."
+                ]
+                response_text = random.choice(guides)
+            
+            elif any(k in user_message for k in ['sad', 'depressed', 'unhappy', 'cry', 'lonely', 'miserable']):
+                sad_responses = [
+                    "It sounds like you're carrying a heavy burden today. In this sanctuary, you don't have to carry it alone. When was the last time you felt truly heard? I'm listening now.",
+                    "Deep sadness can feel like an ocean. It's okay to just float for a while. What is one small thing—even something tiny—that brought a flicker of light to your day?",
+                    "I hear the pain in your words. Your emotions are valid and deserve space. If you could say one thing to your sadness right now, what would it be?"
+                ]
+                response_text = random.choice(sad_responses)
+            
+            elif any(k in user_message for k in ['anxious', 'scared', 'stress', 'worried', 'panic', 'nervous']):
+                anxious_responses = [
+                    "Anxiety often lives in the future, but you are here, safe in this moment. Close your eyes and tell me: what is the very first sensation you feel in your feet?",
+                    "That tightness in your chest is your body trying to protect you, but you are safe here. Can we try to slow down your thoughts together? What is the loudest worry in your mind right now?",
+                    "I understand how overwhelming this feels. Let's break it down—if you could change just one small thing about your environment right now to feel safer, what would it be?"
+                ]
+                response_text = random.choice(anxious_responses)
+            
+            elif any(k in user_message for k in ['angry', 'mad', 'frustrated', 'hate', 'annoyed']):
+                angry_responses = [
+                    "Anger is often just a shield for a deeper hurt. It's safe to lower that shield here. What feels most unfair to you in this moment?",
+                    "I can feel the intensity of your frustration. Instead of pushing it away, let's look at it. Where in your body do you feel this heat the most?",
+                    "It is healthy to express your anger. Tell me: if this frustration had a voice, what would it be shouting right now? I am here to witness it without judgment."
+                ]
+                response_text = random.choice(angry_responses)
+
+            elif any(k in user_message for k in ['hello', 'hi', 'hey', 'anybody']):
+                greetings = [
+                    "Welcome back to your sanctuary. I've been holding this space for you. How has your heart been since we last spoke?",
+                    "Hello. I'm so glad you've returned. Take a deep breath—you are safe here. What is the most important thing on your mind right now?",
+                    "Greetings. I am Mind AI, and I am fully present with you. How are you processing your world today?"
+                ]
+                response_text = random.choice(greetings)
+
             else:
-                response_text = "Thank you for sharing that with me. Your feelings are valid and important in this sanctuary. Tell me more about what is on your mind, and let's explore it together with kindness."
+                fallbacks = [
+                    "That's a profound reflection. How does that thought sit with your inner sense of peace?",
+                    "I appreciate your honesty. In our sanctuary, truth is the first step to healing. Tell me more—what lies beneath that thought?",
+                    "I hear you clearly. Let's dive deeper: how is this specific situation affecting your ability to find calm today?",
+                    "Thank you for sharing that. It takes courage to be open. How can we work together in this moment to make you feel more grounded?"
+                ]
+                response_text = random.choice(fallbacks)
             
             # 3. Store in history
             session, _ = ChatSession.objects.get_or_create(user=request.user, assigned_doctor__isnull=True)
-            ChatMessage.objects.create(session=session, sender='User', message=data.get('message'))
+            ChatMessage.objects.create(session=session, sender='User', message=original_message)
             ChatMessage.objects.create(session=session, sender='AI', message=response_text)
             
             return JsonResponse({'status': 'success', 'reply': response_text})
@@ -253,3 +290,40 @@ def claim_case(request, session_id):
     session.save()
     messages.success(request, "Case claimed. You can now review the conversation.")
     return redirect('userdash')
+
+@login_required
+def review_case(request, session_id):
+    profile = UserProfile.objects.get(user=request.user)
+    if not profile.is_doctor:
+        return redirect('userdash')
+    
+    session = get_object_or_404(ChatSession, id=session_id, assigned_doctor=request.user)
+    chat_history = ChatMessage.objects.filter(session=session).order_by('timestamp')
+    
+    if request.method == 'POST':
+        clinical_notes = request.POST.get('clinical_notes')
+        user_message = request.POST.get('user_message')
+        
+        # Save the follow-up
+        from .models import DoctorFollowUp
+        DoctorFollowUp.objects.create(
+            session=session,
+            doctor=request.user,
+            clinical_notes=clinical_notes,
+            user_message=user_message
+        )
+        
+        # Mark session as no longer needing urgent flag if you wish, 
+        # but keep it flagged for history. 
+        messages.success(request, "Clinical follow-up submitted successfully.")
+        return redirect('userdash')
+
+    return render(request, 'support/review_case.html', {
+        'session': session,
+        'chat_history': chat_history
+    })
+
+@login_required
+def appointments(request):
+    latest_flagged = ChatSession.objects.filter(user=request.user, is_flagged_for_doctor=True).order_by('-started_at').first()
+    return render(request, 'support/appointments.html', {'latest_flagged': latest_flagged})

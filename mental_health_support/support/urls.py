@@ -22,4 +22,6 @@ urlpatterns = [
     # Role Specific Actions
     path('approve-post/<int:post_id>/', views.approve_post, name='approve_post'),
     path('claim-case/<int:session_id>/', views.claim_case, name='claim_case'),
+    path('review-case/<int:session_id>/', views.review_case, name='review_case'),
+    path('appointments/', views.appointments, name='appointments'),
 ]

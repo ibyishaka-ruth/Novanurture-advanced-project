@@ -58,3 +58,13 @@ class DoctorReview(models.Model):
     doctor = models.ForeignKey(User, on_delete=models.CASCADE)
     review_notes = models.TextField()
     reviewed_at = models.DateTimeField(auto_now_add=True)
+
+class DoctorFollowUp(models.Model):
+    session = models.OneToOneField(ChatSession, on_delete=models.CASCADE, related_name='follow_up')
+    doctor = models.ForeignKey(User, on_delete=models.CASCADE)
+    clinical_notes = models.TextField() # For doctor's eyes only
+    user_message = models.TextField()   # The message sent to the user
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Follow-up for {self.session.user.username} by Dr. {self.doctor.username}"

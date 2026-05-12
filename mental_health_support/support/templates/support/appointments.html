@@ -1,0 +1,95 @@
+{% extends 'support/base.html' %}
+{% load static %}
+
+{% block title %}Clinical Sanctuary | Novanurture{% endblock %}
+
+{% block content %}
+<div class="dash-wrapper">
+    <!-- Dashboard Sidebar -->
+    <aside class="dash-sidebar">
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--emerald-main); letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Your Journey</h4>
+        </div>
+        <nav class="dash-nav">
+            <a href="{% url 'userdash' %}" class="dash-nav-item">
+                <i class="fas fa-th-large"></i> Home Overview
+            </a>
+            <a href="{% url 'chat' %}" class="dash-nav-item">
+                <i class="fas fa-comment-dots"></i> Talk with Mind AI
+            </a>
+            <a href="{% url 'reflect' %}" class="dash-nav-item">
+                <i class="fas fa-leaf"></i> Gentle Reflections
+            </a>
+            <a href="{% url 'post' %}" class="dash-nav-item">
+                <i class="fas fa-users"></i> Community Heart
+            </a>
+            <a href="{% url 'appointments' %}" class="dash-nav-item active">
+                <i class="fas fa-calendar-alt"></i> Clinical Sanctuary
+            </a>
+            <a href="{% url 'logout' %}" class="dash-nav-item" style="margin-top: auto; color: #ef4444;">
+                <i class="fas fa-sign-out-alt"></i> Leave Sanctuary
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dash-content">
+        <div style="margin-bottom: 3rem;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Clinical Consultations</h1>
+            <p style="color: #64748b;">Review your professional guidance and therapeutic follow-ups here.</p>
+        </div>
+
+        <div class="luxe-card" style="padding: 3rem; max-width: 800px;">
+            <h3 style="font-size: 1.5rem; margin-bottom: 2rem;"><i class="fas fa-stethoscope" style="color: var(--emerald-main); margin-right: 10px;"></i> Gentle Support History</h3>
+            
+            {% if latest_flagged %}
+                {% if latest_flagged.follow_up %}
+                <div style="background: #f0fdf4; padding: 2.5rem; border-radius: 24px; border-left: 6px solid #10b981; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.05);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div>
+                            <p style="font-weight: 700; color: #166534; font-size: 1.2rem; margin-bottom: 0.3rem;">Message from Dr. Charles Mudenge</p>
+                            <p style="font-size: 0.85rem; color: #15803d; opacity: 0.8;">Clinical Consultation Complete</p>
+                        </div>
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #dcfce7; display: flex; align-items: center; justify-content: center; color: #10b981;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; padding: 2rem; border-radius: 16px; border: 1px solid #dcfce7; line-height: 1.6; color: #14532d; font-size: 1.1rem; margin-bottom: 1.5rem;">
+                        "{{ latest_flagged.follow_up.user_message }}"
+                    </div>
+                    
+                    <p style="font-size: 0.85rem; color: #64748b; text-align: right;">Review completed on {{ latest_flagged.follow_up.created_at|date:"F d, Y" }}</p>
+                </div>
+                {% else %}
+                <div style="background: #fef2f2; padding: 2.5rem; border-radius: 24px; border-left: 6px solid #ef4444; box-shadow: 0 10px 30px rgba(239, 68, 68, 0.05);">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; color: #ef4444; font-size: 1.5rem;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <p style="font-weight: 700; color: #991b1b; font-size: 1.2rem; margin-bottom: 0.3rem;">Consultation Pending</p>
+                            <p style="font-size: 0.85rem; color: #b91c1c;">Assigned to Dr. Charles Mudenge</p>
+                        </div>
+                    </div>
+                    <p style="color: #7f1d1d; line-height: 1.6;">Our medical team is currently reviewing your Mind AI transcript. Please hold space for yourself while we prepare your professional guidance.</p>
+                </div>
+                {% endif %}
+            {% else %}
+            <div style="text-align: center; padding: 4rem 2rem;">
+                <div style="font-size: 4rem; color: #e2e8f0; margin-bottom: 2rem;">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3 style="color: #64748b; margin-bottom: 1rem;">No Active Consultations</h3>
+                <p style="color: #94a3b8; max-width: 400px; margin: 0 auto;">When you request a review in the Mind AI chat, your clinical history and appointments will appear here.</p>
+                <a href="{% url 'chat' %}" class="btn-luxe btn-luxe-outline" style="margin-top: 2rem; display: inline-block;">Talk to Mind AI</a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<style>
+    .nav-container { display: none; }
+</style>
+{% endblock %}

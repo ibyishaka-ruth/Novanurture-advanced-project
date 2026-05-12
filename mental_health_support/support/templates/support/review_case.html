@@ -1,0 +1,67 @@
+{% extends 'support/base.html' %}
+{% load static %}
+
+{% block title %}Clinical Case Review | Novanurture{% endblock %}
+
+{% block content %}
+<div class="dash-wrapper">
+    <!-- Main Content Area -->
+    <main class="dash-content" style="max-width: 1200px; margin: 0 auto;">
+        <div style="margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h4 style="color: var(--emerald-main); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 0.5rem;">Doctor Portal</h4>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Reviewing Case: {{ session.user.username }}</h1>
+                <p style="color: #64748b;">Flagged on: {{ session.started_at|date:"F d, Y P" }}</p>
+            </div>
+            <a href="{% url 'userdash' %}" class="btn-luxe btn-luxe-outline" style="padding: 10px 20px;">Cancel Review</a>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+            <!-- Left: Chat Transcript -->
+            <div class="luxe-card" style="display: flex; flex-direction: column; height: 700px; padding: 0; overflow: hidden;">
+                <div style="padding: 1.5rem 2rem; border-bottom: 1px solid #f1f5f9; background: #f8fafc;">
+                    <h3 style="font-size: 1.1rem; color: var(--emerald-deep);"><i class="fas fa-history"></i> Chat Transcript (Mind AI)</h3>
+                </div>
+                <div style="flex: 1; padding: 2rem; overflow-y: auto; background: #ffffff; display: flex; flex-direction: column; gap: 1.5rem;">
+                    {% for msg in chat_history %}
+                    <div style="{% if msg.sender == 'User' %}align-self: flex-end; background: #f1f5f9; color: #1e293b;{% else %}align-self: flex-start; background: #f0faf5; color: #065f46;{% endif %} padding: 1rem 1.5rem; border-radius: 16px; max-width: 85%; line-height: 1.5;">
+                        <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; opacity: 0.6;">{{ msg.sender }}</p>
+                        {{ msg.message }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Right: Clinical Assessment Form -->
+            <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+                <form method="POST" class="luxe-card" style="padding: 2.5rem;">
+                    {% csrf_token %}
+                    <h3 style="margin-bottom: 2rem; font-size: 1.3rem;">Clinical Assessment</h3>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.8rem;">Clinical Observations (Internal Only)</label>
+                        <textarea name="clinical_notes" style="width: 100%; height: 150px; padding: 1.2rem; border-radius: 12px; border: 1px solid #e2e8f0; font-family: inherit; resize: none;" placeholder="Record your medical observations here. This will not be shared with the user..." required></textarea>
+                    </div>
+
+                    <div style="margin-bottom: 2.5rem;">
+                        <label style="display: block; font-weight: 700; color: var(--emerald-main); margin-bottom: 0.8rem;">Response to User (Visible to Member)</label>
+                        <textarea name="user_message" style="width: 100%; height: 150px; padding: 1.2rem; border-radius: 12px; border: 2px solid var(--emerald-light); font-family: inherit; resize: none;" placeholder="Write your professional guidance here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-luxe btn-luxe-primary" style="width: 100%; padding: 18px;">Submit Clinical Follow-up</button>
+                </form>
+
+                <div class="luxe-card" style="padding: 2rem; background: #fffbeb;">
+                    <h4 style="color: #b45309; margin-bottom: 1rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Clinical Guidelines</h4>
+                    <ul style="color: #92400e; font-size: 0.9rem; line-height: 1.6; padding-left: 1.2rem;">
+                        <li>Review the entire transcript for risk indicators.</li>
+                        <li>Address the user by their preferred name if available.</li>
+                        <li>Provide actionable emotional grounding advice.</li>
+                        <li>Maintain a calm, authoritative yet empathetic tone.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

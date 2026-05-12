@@ -74,14 +74,17 @@
             <div class="luxe-card" style="padding: 2.5rem;">
                 <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">My Active Cases</h3>
                 <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-                    {% for session in my_cases %}
+                    {% for case in my_cases %}
                     <div style="background: #f0faf5; padding: 1.5rem; border-radius: 16px; border-left: 4px solid var(--emerald-main);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                            <span style="font-weight: 700; color: var(--emerald-deep);">Case #{{ session.id }}</span>
+                            <span style="font-weight: 700; color: var(--emerald-deep);">Case #{{ case.id }}</span>
                             <span style="font-size: 0.8rem; color: var(--emerald-main);">In Progress</span>
                         </div>
-                        <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 1.5rem;">User: {{ session.user.email }}</p>
-                        <a href="#" class="btn-luxe btn-luxe-outline" style="padding: 10px 24px; font-size: 0.9rem;">Review Chat & Follow-up</a>
+                        <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 1.5rem;">User: {{ case.user.email }}</p>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="{% url 'review_case' case.id %}" class="btn-luxe btn-luxe-primary" style="padding: 10px 20px; font-size: 0.85rem;">Review Transcription</a>
+                            <a href="#" class="btn-luxe btn-luxe-outline" style="padding: 10px 20px; font-size: 0.85rem;">Release Case</a>
+                        </div>
                     </div>
                     {% empty %}
                     <p style="color: #94a3b8; text-align: center; padding: 2rem;">You have no active cases.</p>
