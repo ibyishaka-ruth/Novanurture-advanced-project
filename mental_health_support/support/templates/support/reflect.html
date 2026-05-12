@@ -1,205 +1,124 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVANURTURE</title>
-    {% load static %}
-    <!-- Font Awesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        body {
-            display: flex;
-            margin: 0;
-            height: 100vh;
-        }
+{% extends 'support/base.html' %}
+{% load static %}
 
-        /* Sidebar (Left) */
-        .whole {
-            background-color: rgb(34, 64, 74);
-            width: 18%;
-            color: white;
-            padding: 20px 10px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+{% block title %}My Reflections | Novanurture{% endblock %}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* Main Content Area */
-        .main-content {
-            flex: 1; /* Take remaining space */
-            display: flex;
-            flex-direction: column; /* Stack elements vertically */
-            justify-content: flex-start; /* Align items to the start */
-            align-items: center; /* Center items horizontally */
-            background-color: #f5f5f5;
-            padding: 30px;
-        }
-
-        .text-input-container {
-            width: 80%; /* Set width for the input area */
-            margin-bottom: 20px; /* Space below the input area */
-        }
-
-        .text-input {
-            width: 80%; /* Full width of the container */
-            height: 100px; /* Height of the text area */
-            padding: 20px; /* Padding inside the text area */
-            border: 1px solid #ccc; /* Border style */
-            border-radius: 8px; /* Rounded corners */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font style */
-        }
-
-        .share-button {
-            /* Padding for the button */
-            background-color: rgb(165, 217, 208); /* Button background color */
-            border: none; /* Remove border */
-            border-radius: 0px; /* Rounded corners */
-            cursor: pointer; /* Pointer cursor on hover */
-            font-size: 10px; /* Font size */
-            color: black; /* Text color */
-            transition: background-color 0.3s ease; /* Transition effect */
-            padding: 0px;
-        }
-
-        .share-button:hover {
-            background-color: rgb(145, 207, 198); /* Darker shade on hover */
-        }
-
-        .collapsible-container {
-            display: flex; /* Use flexbox for horizontal alignment */
-            position: relative; /* Change to relative */
-            top: 60px;
-            left: 0; /* Reset left position */
-            width: auto; /* Auto width */
-            gap: 10px; /* Space between elements */
-        }
-
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .menu-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 20px;
-            cursor: pointer;
-            padding: 12px 16px;
-            border-radius: 5px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            text-decoration: none; /* Remove underline from links */
-            color: white; /* Text color for links */
-        }
-
-        .menu-item:hover {
-            background-color: rgba(165, 217, 208, 0.4);
-        }
-
-        .menu-item i {
-            font-size: 20px;
-        }
-
-        .menu-item.active {
-            background-color: rgb(165, 217, 208);
-            color: rgb(34, 64, 74);
-            font-weight: bold;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
-
-            .whole {
-                width: 100%;
-                padding: 20px;
-            }
-
-            .main-content {
-                padding: 20px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="whole">
-        <div class="logo">
-            <img src="{% static 'support/logo.png' %}" alt="logo" width="60" height="45">
-            <p>Novanurture</p>
+{% block content %}
+<div class="dash-wrapper">
+    <!-- Dashboard Sidebar -->
+    <aside class="dash-sidebar">
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--emerald-main); letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Sanctuary Access</h4>
         </div>
-        <div class="menu">
-            <a href="{% url 'userdash' %}" class="menu-item active" onclick="setActive(this)">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
+        <nav class="dash-nav">
+            <a href="{% url 'userdash' %}" class="dash-nav-item">
+                <i class="fas fa-th-large"></i> Overview
             </a>
-            <a href="{% url 'reflect' %}" class="menu-item" onclick="setActive(this)">
-                <i class="fas fa-brain"></i>
-                <span>Reflection</span>
+            <a href="{% url 'chat' %}" class="dash-nav-item">
+                <i class="fas fa-comment-dots"></i> Mind AI Chat
             </a>
-            <a href="{% url 'post' %}" class="menu-item" onclick="setActive(this)">
-                <i class="fas fa-pen"></i>
-                <span>Post</span>
+            <a href="{% url 'reflect' %}" class="dash-nav-item active">
+                <i class="fas fa-brain"></i> My Reflections
             </a>
+            <a href="{% url 'post' %}" class="dash-nav-item">
+                <i class="fas fa-users"></i> Community
+            </a>
+            <a href="#" class="dash-nav-item">
+                <i class="fas fa-calendar-check"></i> Appointments
+            </a>
+            <a href="#" class="dash-nav-item" style="margin-top: auto; color: #ef4444;">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dash-content">
+        <div style="margin-bottom: 3rem;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Daily Reflections</h1>
+            <p style="color: #64748b;">A private space to capture your thoughts and track your emotional evolution.</p>
         </div>
-    </div>
 
-    <!-- <div class="main-content"> -->
-      
-        <div class="text-input-container">
-            <p style="align-self: center;padding: 20px;"> create a new post</p>
-            <textarea class="text-input" placeholder="Type your post here..."></textarea>
-         <button class="share-button">Share</button>
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem;">
+            <!-- Reflection Input Area -->
+            <div class="luxe-card" style="padding: 3rem;">
+                <h3 style="margin-bottom: 2rem;">What's on your mind today?</h3>
+                <textarea class="text-input" style="width: 100%; height: 250px; padding: 2rem; border-radius: 24px; border: 1px solid #e2e8f0; background: #f8fafc; font-family: inherit; font-size: 1.1rem; resize: none; margin-bottom: 2rem; transition: var(--transition);" placeholder="Start typing your reflection..."></textarea>
+                
+                <div style="margin-bottom: 2.5rem; background: #f8fafc; padding: 2rem; border-radius: 20px;">
+                    <label style="display: block; font-weight: 700; color: var(--emerald-deep); margin-bottom: 1rem; font-family: 'Outfit';">How peaceful are you feeling? (1-10)</10></label>
+                    <input type="range" id="mood-slider" min="1" max="10" value="5" style="width: 100%; accent-color: var(--emerald-main);">
+                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; color: #94a3b8; font-size: 0.8rem;">
+                        <span>Overwhelmed</span>
+                        <span>Perfect Calm</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <p style="font-size: 0.9rem; color: #94a3b8;"><i class="fas fa-lock"></i> Fully encrypted & private</p>
+                    <button class="btn-luxe btn-luxe-primary share-button" style="padding: 16px 48px;">Save Reflection</button>
+                </div>
+            </div>
+
+            <!-- Context/Illustration Area -->
+            <div style="display: flex; flex-direction: column; gap: 2rem;">
+                <div class="luxe-card" style="padding: 2rem; background: #f0faf5; border: none;">
+                    <h4 style="color: var(--emerald-main); margin-bottom: 1rem;">Reflection Tip</h4>
+                    <p style="color: #064e3b; font-size: 0.95rem;">Try the 5-4-3-2-1 technique if you're feeling overwhelmed: 5 things you see, 4 things you feel, 3 things you hear, 2 things you smell, and 1 thing you taste.</p>
+                </div>
+                <img src="{% static 'support/refle.PNG' %}" alt="Reflection" style="width: 100%; border-radius: var(--radius-xl); filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));">
+            </div>
         </div>
-        
-        <img src="{% static 'support/refle.png' %}" alt="logo" width="40%" height="auto">
-    <!-- </div> -->
-    <script>
-        // Add event listener to the "Share" button
-        const shareButton = document.querySelector('.share-button');
-shareButton.addEventListener('click', async (event) => {
-    event.preventDefault(); // Prevent the default button click behavior
-    await sharePost();
-});
+    </main>
+</div>
 
-const savePostUrl = '{% url "save_post" %}';
+<style>
+    .nav-container { 
+        position: absolute; 
+        background: transparent; 
+        box-shadow: none; 
+        border: none;
+        backdrop-filter: none;
+    }
+    .nav-links, .btn-luxe:not(.share-button) { display: none; }
+    .brand { color: var(--emerald-deep) !important; }
 
-async function sharePost() {
-    const textInput = document.querySelector('.text-input');
-    const postText = textInput.value.trim();
+    .text-input:focus {
+        outline: none;
+        border-color: var(--emerald-main);
+        background: white;
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.05);
+    }
+</style>
 
-    if (postText) {
+<script>
+    const shareButton = document.querySelector('.share-button');
+    shareButton.addEventListener('click', async (event) => {
+        event.preventDefault();
+        await savePost();
+    });
+
+    const savePostUrl = '{% url "save_post" %}';
+
+    async function savePost() {
+        const text = document.querySelector('.text-input').value;
+        const mood = document.getElementById('mood-slider').value;
+        if (!text) return;
+
         try {
-            // Save the post on the server
-            await fetch(savePostUrl, {
+            const response = await fetch('{% url "save_post" %}', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-CSRFToken': '{{ csrf_token }}'
                 },
-                body: JSON.stringify({ text: postText })
+                body: JSON.stringify({ text: text, mood: mood })
             });
-
-            // Clear the text input
-            textInput.value = '';
-
-            // Redirect to the Post page
+            document.querySelector('.text-input').value = '';
             window.location.href = "{% url 'post' %}";
         } catch (error) {
             console.error('Error saving post:', error);
         }
     }
-}
-
-    </script>
-</body>
-</html>
+</script>
+{% endblock %}

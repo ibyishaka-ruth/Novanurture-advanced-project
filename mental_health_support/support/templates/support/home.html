@@ -1,39 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVANURTURE</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'support/style.css' %}">
-</head>
-<body>
-    <div class="navigation">
-        <nav>
-            <img src="{% static 'support/logo.png' %}" alt="logo" width="60" height="45">
-            <h1>Novanurture</h1>
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'about' %}">About</a>
-            <a href="{% url 'testimonies' %}">Testimonies</a>
-            <a href="{% url 'contact_us' %}">Contact Us</a>
-        </nav>
-    </div>
+{% extends 'support/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Immersive Hero -->
+<section class="hero-luxe" style="background: var(--grad-calm);">
     <div class="container">
-        <div class="catalog">
-            <h4>Health Minds, Happy<br>Live mental Health</h4>
-            <p>Your mental health matters, You are not alone reach out when you are ready<br>Support is here for you!</p>
-        </div>
-        <div class="guy">
-            <img src="{% static 'support/guy.png' %}" alt="logo" width="60" height="45">
+        <div class="hero-grid">
+            <div class="hero-text reveal">
+                <h4 style="color: var(--emerald-main); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1.5rem; font-weight: 700;">Professional Sanctuary</h4>
+                <h1 style="font-size: 5.5rem;">Evolving Your<br><span style="color: var(--emerald-deep); background: none; -webkit-text-fill-color: initial;">Inner Peace.</span></h1>
+                <p style="color: var(--slate-600); font-size: 1.3rem;">Welcome to Novanurture. We blend clinical precision with emotional AI to guide you through life's transitions with total discretion and expert care.</p>
+                <div style="display: flex; gap: 1.5rem;">
+                    <a href="{% url 'register' %}" class="btn-luxe btn-luxe-primary">Begin Your Journey</a>
+                    <a href="{% url 'chat' %}" class="btn-luxe btn-luxe-outline"><i class="fas fa-sparkles"></i> Meet Mind AI</a>
+                </div>
+            </div>
+            <div class="hero-image reveal" style="position: relative;">
+                <div style="background: radial-gradient(circle, var(--emerald-light) 0%, transparent 70%); width: 500px; height: 500px; position: absolute; top: -50px; right: -50px; opacity: 0.2; filter: blur(40px);"></div>
+
+                <img src="{% static 'support/guy.PNG' %}" alt="Gallery Placeholder" style="width: 100%;border-radius: var(--radius-xl); filter: drop-shadow(0 40px 80px rgba(6, 78, 59, 0.2));">
+            </div>
+
+
         </div>
     </div>
-    <div class="button-container" style=" gap: 10px;">
-        <a href="{% url 'login' %}" style="text-decoration: none;">
-        <button style="background-color: rgb(33, 61, 72);padding-inline: 50px ;margin-inline-start: 40px;border-radius: 20px;color: white;">Login</button>
-        </a>
-        <a href="{% url 'register' %}" style="text-decoration: none;">
-        <button style="background-color: rgb(33, 61, 72);padding-inline: 40px;margin-left: 50px ;border-radius: 20px;color: white;">Register</button>
-          </a>
+</section>
+
+<!-- Value Proposition -->
+<section style="padding: 120px 0; background: #ffffff;">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 80px;">
+            <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">Why Novanurture?</h2>
+            <p style="color: #64748b; max-width: 600px; margin: 0 auto; font-size: 1.1rem;">We don't just provide support; we craft a sanctuary for your mind using the finest clinical and technological tools available.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;">
+            <div class="luxe-card">
+                <div style="width: 60px; height: 60px; background: #f0faf5; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--emerald-main); margin-bottom: 2rem;">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3>Advanced AI</h3>
+                <p style="color: #64748b;">Our proprietary Mind AI provides real-time reflections and support, available 24/7 in total anonymity.</p>
+            </div>
+            <div class="luxe-card">
+                <div style="width: 60px; height: 60px; background: #fffbeb; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #d97706; margin-bottom: 2rem;">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Elite Consulting</h3>
+                <p style="color: #64748b;">Access a curated network of the world's most compassionate mental health professionals.</p>
+            </div>
+            <div class="luxe-card">
+                <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #2563eb; margin-bottom: 2rem;">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Absolute Privacy</h3>
+                <p style="color: #64748b;">Your data is your own. We utilize enterprise-grade encryption to ensure your journey remains private.</p>
+            </div>
+        </div>
     </div>
-</body>
-</html>
+</section>
+
+<!-- Immersive Mind AI Section -->
+<section style="background: var(--emerald-deep); padding: 120px 0; color: white; position: relative; overflow: hidden;">
+    <div style="background: radial-gradient(circle, var(--emerald-main) 0%, transparent 60%); width: 800px; height: 800px; position: absolute; bottom: -400px; left: -400px; opacity: 0.15; filter: blur(60px);"></div>
+    <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;">
+        <div>
+            <h2 style="font-size: 3.5rem; color: white; margin-bottom: 2rem;">Meet Your AI<br><span style="color: var(--emerald-light);">Companion</span></h2>
+            <p style="font-size: 1.2rem; opacity: 0.8; margin-bottom: 3rem;">Mind AI is not just a chatbot. It's a highly sophisticated emotional mirror designed to help you unpack your day, identify patterns, and find clarity when things feel overwhelming.</p>
+            <div style="display: flex; gap: 2rem;">
+                <div style="text-align: center;">
+                    <h3 style="font-size: 2.5rem; color: white;">24/7</h3>
+                    <p style="opacity: 0.6; font-size: 0.9rem;">Always Available</p>
+                </div>
+                <div style="text-align: center;">
+                    <h3 style="font-size: 2.5rem; color: white;">100%</h3>
+                    <p style="opacity: 0.6; font-size: 0.9rem;">Anonymous</p>
+                </div>
+                <div style="text-align: center;">
+                    <h3 style="font-size: 2.5rem; color: white;">Free</h3>
+                    <p style="opacity: 0.6; font-size: 0.9rem;">Access for All</p>
+                </div>
+            </div>
+            <a href="{% url 'chat' %}" class="btn-luxe btn-luxe-primary" style="margin-top: 4rem; background: white; color: var(--emerald-deep); padding: 18px 48px;">Experience Mind AI</a>
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.05); padding: 4rem; border-radius: var(--radius-xl); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);">
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 20px; align-self: flex-start; max-width: 80%;">
+                    How are you feeling today?
+                </div>
+                <div style="background: var(--emerald-main); padding: 1.5rem; border-radius: 20px; align-self: flex-end; max-width: 80%;">
+                    I'm feeling a bit overwhelmed with work lately.
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 20px; align-self: flex-start; max-width: 80%;">
+                    I understand. Overwhelm often comes when we lose sight of our priorities. Let's try to break it down together...
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section style="padding: 120px 0; text-align: center; background: #ffffff;">
+    <div class="container">
+        <div style="background: #f0faf5; padding: 100px; border-radius: var(--radius-xl); position: relative; overflow: hidden;">
+            <div style="background: radial-gradient(circle, var(--emerald-light) 0%, transparent 70%); width: 400px; height: 400px; position: absolute; top: -200px; right: -200px; opacity: 0.3; filter: blur(50px);"></div>
+            <h2 style="font-size: 3rem; margin-bottom: 2rem;">Ready to Prioritize Your Mind?</h2>
+            <p style="color: #64748b; font-size: 1.2rem; max-width: 600px; margin: 0 auto 3rem;">Join thousands of others who have found peace and clarity through Novanurture's personalized approach.</p>
+            <a href="{% url 'register' %}" class="btn-luxe btn-luxe-primary" style="padding: 20px 60px; font-size: 1.2rem;">Create Your Sanctuary</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Novanurture | Luxe Mental Wellness{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'support/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="nav-container">
+            <a href="{% url 'home' %}" class="brand">
+                <img src="{% static 'support/logo.png' %}" alt="Logo">
+                <span>NOVANURTURE</span>
+            </a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">Philosophy</a>
+                <a href="#">Services</a>
+                <a href="{% url 'gallery' %}">Gallery</a>
+                <a href="{% url 'post' %}">Journal</a>
+                <a href="{% url 'contact_us' %}">Concierge</a>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'userdash' %}" class="btn-luxe btn-luxe-primary" style="padding: 10px 24px;">Member Portal</a>
+                {% else %}
+                    <a href="{% url 'login' %}" style="text-decoration: none; font-weight: 700; color: var(--emerald-deep);">Sign In</a>
+                    <a href="{% url 'register' %}" class="btn-luxe btn-luxe-primary" style="padding: 10px 24px;">Join Free</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer style="background: #f8fafc; padding: 100px 0 40px; border-top: 1px solid #f1f5f9;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 60px;">
+                <div>
+                    <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--emerald-main);">NOVANURTURE</h2>
+                    <p style="color: #64748b; max-width: 350px;">Redefining mental wellness through state-of-the-art AI technology and personalized human care. Experience the future of support.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">Experience</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.8rem;"><a href="#" style="color: #64748b; text-decoration: none;">Mental Health</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#" style="color: #64748b; text-decoration: none;">Mind AI</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#" style="color: #64748b; text-decoration: none;">Workshops</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">About</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.8rem;"><a href="#" style="color: #64748b; text-decoration: none;">Our Story</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#" style="color: #64748b; text-decoration: none;">Ethics</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#" style="color: #64748b; text-decoration: none;">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">Legal</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.8rem;"><a href="#" style="color: #64748b; text-decoration: none;">Privacy</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#" style="color: #64748b; text-decoration: none;">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #e2e8f0; padding-top: 30px; display: flex; justify-content: space-between; color: #94a3b8; font-size: 0.9rem;">
+                <p>&copy; 2024 Novanurture. Crafted for excellence.</p>
+                <div style="display: flex; gap: 1.5rem;">
+                    <a href="#" style="color: #94a3b8;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: #94a3b8;"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" style="color: #94a3b8;"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% extends 'support/base.html' %}
+{% load static %}
+
+{% block title %}Admin Sanctuary | Novanurture{% endblock %}
+
+{% block content %}
+<div class="dash-wrapper">
+    <!-- Dashboard Sidebar -->
+    <aside class="dash-sidebar">
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--emerald-main); letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Admin Portal</h4>
+        </div>
+        <nav class="dash-nav">
+            <a href="{% url 'userdash' %}" class="dash-nav-item active">
+                <i class="fas fa-shield-alt"></i> Moderation
+            </a>
+            <a href="#" class="dash-nav-item">
+                <i class="fas fa-users-cog"></i> User Management
+            </a>
+            <a href="#" class="dash-nav-item">
+                <i class="fas fa-chart-bar"></i> Platform Analytics
+            </a>
+            <a href="{% url 'logout' %}" class="dash-nav-item" style="margin-top: auto; color: #ef4444;">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dash-content">
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem; background: {% if message.tags == 'error' %}#fef2f2; color: #991b1b; border: 1px solid #fecaca;{% else %}#f0fdf4; color: #166534; border: 1px solid #bbf7d0;{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Sanctuary Moderation</h1>
+                <p style="color: #64748b;">Review pending community reflections to ensure a safe and supportive environment.</p>
+            </div>
+        </div>
+
+        <div class="luxe-card" style="padding: 2.5rem;">
+            <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Pending Post Moderation ({{ pending_posts.count }})</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                {% for post in pending_posts %}
+                <div style="background: #f8fafc; padding: 2rem; border-radius: 20px; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user" style="color: #94a3b8;"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--emerald-deep);">@{{ post.user.username }}</h4>
+                                <p style="font-size: 0.75rem; color: #94a3b8;">{{ post.created_at }}</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="{% url 'approve_post' post.id %}" class="btn-luxe btn-luxe-primary" style="padding: 10px 24px; font-size: 0.85rem;">Approve</a>
+                            <a href="#" class="btn-luxe btn-luxe-outline" style="padding: 10px 24px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;">Reject</a>
+                        </div>
+                    </div>
+                    <p style="color: #4b5563; line-height: 1.6; background: white; padding: 1.5rem; border-radius: 12px; border: 1px dashed #cbd5e1;">
+                        {{ post.text }}
+                    </p>
+                </div>
+                {% empty %}
+                <div style="text-align: center; padding: 4rem;">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--emerald-main); margin-bottom: 1.5rem;"></i>
+                    <p style="color: #64748b;">All caught up! No pending posts for moderation.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .nav-container { display: none; }
+</style>
+{% endblock %}

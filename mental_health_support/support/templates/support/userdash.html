@@ -1,285 +1,194 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVANURTURE</title>
-    {% load static %}
-    <!-- Font Awesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        body {
-            display: flex;
-            flex-direction: column; /* Allow vertical stacking */
-            margin: 0;
-            height: 100vh;
-        }
+{% extends 'support/base.html' %}
+{% load static %}
 
-        /* Sidebar (Left) */
-        .whole {
-            background-color: rgb(34, 64, 74);
-            width: 20%;
-            color: white;
-            padding: 20px 10px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            height: 100vh; 
-        }
+{% block title %}Member Sanctuary | Novanurture{% endblock %}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* Collapsible and Button Area */
-        .collapsible-container {
-            display: flex; /* Use flexbox for horizontal alignment */
-            position: absolute;
-            top: 60px;
-            left: 340px;
-            width: 500px;
-            gap: 10px; /* Space between elements */
-        }
-
-        .collapsible {
-            background-color: white;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            color: black;
-            font-size: 14px;
-            padding: 10px;
-            flex: 1; /* Allow collapsible to take available space */
-        }
-
-        .collapsible-label {
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 14px;
-            color: black;
-        }
-
-        .collapsible-content {
-            max-height: 0;
-            overflow: hidden;
-            margin-top: 10px;
-            transition: max-height 0.2s ease-out; /* Smooth transition */
-        }
-
-        .collapsible-content ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            font-size: 13px;
-        }
-
-        .collapsible-content ul li {
-            padding: 5px 0;
-            cursor: pointer;
-        }
-
-        .collapsible-content ul li:hover {
-            text-decoration: underline;
-        }
-
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .menu-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 18px;
-            cursor: pointer;
-            padding: 10px;
-            border-radius: 5px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            text-decoration: none; /* Remove underline from links */
-            color: white; /* Text color for links */
-        }
-
-        .menu-item:hover {
-            background-color: rgb(165, 217, 208, 0.2); /* Subtle hover effect */
-        }
-
-        .menu-item i {
-            font-size: 20px;
-        }
-
-        /* Highlighted Active State */
-        .menu-item.active {
-            background-color: rgb(165, 217, 208); /* Highlight color */
-            color: rgb(34, 64, 74); /* Darker text color for contrast */
-        }
-
-        /* Button Styling */
-        .abutton {
-            margin-left: auto;
-            justify-self: flex-end; /* Push the button to the right */
-        }
-
-        .abutton button {
-            padding: 10px 20px;
-            background-color: rgb(34, 64, 74);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .abutton button:hover {
-            background-color: rgb(165, 217, 208);
-        }
-
-        /* Quote Card Styling */
-        .quote-card {
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            padding: 20px;
-            width: 300px; /* Adjust width as needed */
-            margin: auto; /* Center the card */
-            align-self: center;
-            margin-top: 60vh;
-            position: absolute; /* Position relative for button */
-        }
-
-        .quote-card h5 {
-            margin: 0;
-            font-size: 16px;
-            color: rgb(34, 64, 74);
-        }
-
-        .quote-controls {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 10px;
-        }
-
-        .quote-controls button {
-            background-color: rgb(34, 64, 74);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            padding: 5px 10px;
-            cursor: pointer;
-        }
-
-        .quote-controls button:hover {
-            background-color: rgb(165, 217, 208);
-        }
-    </style>
-</head>
-<body>
-
-    <div class="whole">
-        <div class="logo">
-            <img src="{% static 'support/logo.png' %}" alt="logo" width="60" height="45">
-            <p>Novanurture</p>
+{% block content %}
+<div class="dash-wrapper">
+    <!-- Dashboard Sidebar -->
+    <aside class="dash-sidebar">
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--emerald-main); letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Your Journey</h4>
         </div>
-        <div class="menu">
-            <a href="{% url 'userdash' %}" class="menu-item" onclick="setActive(this)">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
+        <nav class="dash-nav">
+            <a href="{% url 'userdash' %}" class="dash-nav-item active">
+                <i class="fas fa-th-large"></i> Home Overview
             </a>
-            <a href="{% url 'reflect' %}" class="menu-item" onclick="setActive(this)">
-                <i class="fas fa-brain"></i>
-                <span>Reflection</span>
+            <a href="{% url 'chat' %}" class="dash-nav-item">
+                <i class="fas fa-comment-dots"></i> Talk with Mind AI
             </a>
-            <a href="{% url 'post' %}" class="menu-item" onclick="setActive(this)">
-                <i class="fas fa-pen"></i>
-                <span>Post</span>
+            <a href="{% url 'reflect' %}" class="dash-nav-item">
+                <i class="fas fa-leaf"></i> Gentle Reflections
             </a>
-            <a href="{% url 'logout' %}" class="logout-button">
-                
-                <button style="background-color: rgb(165, 217, 208); margin-top: 250px;padding: 15px;border-radius: 8px;margin-left: 40px;">Logout</button>
+            <a href="{% url 'post' %}" class="dash-nav-item">
+                <i class="fas fa-users"></i> Community Heart
             </a>
-        </div>
-    </div>
+            <a href="#" class="dash-nav-item">
+                <i class="fas fa-calendar-alt"></i> My Appointments
+            </a>
+            <a href="{% url 'logout' %}" class="dash-nav-item" style="margin-top: auto; color: #ef4444;">
+                <i class="fas fa-sign-out-alt"></i> Leave Sanctuary
+            </a>
+        </nav>
+    </aside>
 
-    <!-- Collapsible and Button Container -->
-    <div class="collapsible-container">
-        <!-- Collapsible Section -->
-        <div class="collapsible">
-            <div class="collapsible-label" onclick="toggleCollapsible(this)">
-                What's your mood? <i class="fas fa-chevron-down"></i>
+    <!-- Main Content Area -->
+    <main class="dash-content">
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem; background: {% if message.tags == 'error' %}#fef2f2; color: #991b1b; border: 1px solid #fecaca;{% else %}#f0fdf4; color: #166534; border: 1px solid #bbf7d0;{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Header Section -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Peace be with you, {{ display_name|capfirst }}</h1>
+                <p style="color: #64748b;">"Every day is a fresh beginning, a chance to nurture your inner calm."</p>
             </div>
-            <div class="collapsible-content">
-                <ul>
-                    <li onclick="setActive(this)">Happy</li>
-                    <li onclick="setActive(this)">Neutral</li>
-                    <li onclick="setActive(this)">Sad</li>
-                    <li onclick="setActive(this)">Angry</li>
-                </ul>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div style="text-align: right;">
+                    <p style="font-weight: 700; margin-bottom: 0.2rem;">Sanctuary Milestone {{ sanctuary_level }}</p>
+                    <p style="font-size: 0.8rem; color: var(--emerald-main);">Deepening your self-awareness</p>
+                </div>
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: #f0faf5; display: flex; align-items: center; justify-content: center; border: 2px solid var(--emerald-main);">
+                    <i class="fas fa-seedling" style="color: var(--emerald-main);"></i>
+                </div>
             </div>
         </div>
-        <!-- Chat Button -->
-        <div class="abutton">
-            <a href="{% url 'chat' %}" style="text-decoration: none;">
-                <button type="submit">Chat with us</button>
-            </a>
+
+        <!-- Quick Stats -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #ecfdf5; color: #10b981;">
+                    <i class="fas fa-feather-pointed"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.2rem;">{{ journal_count }}</h3>
+                    <p style="font-size: 0.85rem; color: #64748b;">Personal Reflections</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fffbeb; color: #f59e0b;">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.2rem;">{{ ai_insights_count }}</h3>
+                    <p style="font-size: 0.85rem; color: #64748b;">Mind AI Discoveries</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #eff6ff; color: #3b82f6;">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.2rem;">
+                        {% if mood_history %}{{ mood_history|last }}{% else %}--{% endif %}
+                    </h3>
+                    <p style="font-size: 0.85rem; color: #64748b;">Today's Peace Score</p>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <script>
-        function setActive(element) {
-            document.querySelectorAll('.menu-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            element.classList.add('active');
-        }
+        <!-- Main Dashboard Grid -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem;">
+            <!-- Left Column -->
+            <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+                <!-- Mind AI Feature -->
+                <div class="luxe-card" style="padding: 2.5rem; background: linear-gradient(135deg, var(--emerald-deep) 0%, #065f46 100%); color: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div style="max-width: 60%;">
+                            <h2 style="color: white; font-size: 2rem; margin-bottom: 1rem;">Share your heart with Mind AI</h2>
+                            <p style="opacity: 0.8; margin-bottom: 2rem;">Take a moment to let out whatever is weighing on you. Your AI companion is here to listen with absolute empathy and privacy.</p>
+                            <a href="{% url 'chat' %}" class="btn-luxe btn-luxe-primary" style="background: white; color: var(--emerald-deep); padding: 12px 32px;">Open Mind AI</a>
+                        </div>
+                        <div style="font-size: 5rem; opacity: 0.1;">
+                            <i class="fas fa-comment-dots"></i>
+                        </div>
+                    </div>
+                </div>
 
-        function toggleCollapsible(label) {
-            const content = label.nextElementSibling;
-            const isCollapsed = content.style.maxHeight === "0px" || !content.style.maxHeight;
+                <!-- Recent Activity/Reflections -->
+                <div class="luxe-card" style="padding: 2.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h3 style="font-size: 1.5rem;">Your Recent Reflections</h3>
+                        <a href="{% url 'reflect' %}" style="color: var(--emerald-main); text-decoration: none; font-weight: 600; font-size: 0.9rem;">New Entry</a>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        {% for post in recent_posts %}
+                        <div style="display: flex; justify-content: space-between; padding-bottom: 1.5rem; border-bottom: 1px solid #f1f5f9;">
+                            <div>
+                                <h4 style="margin-bottom: 0.3rem;">{{ post.text|truncatewords:8 }}</h4>
+                                <p style="font-size: 0.85rem; color: #64748b;">{{ post.created_at|date:"F d, Y" }}</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="font-weight: 700; color: var(--emerald-main);">Score: {{ post.mood }}/10</p>
+                                <p style="font-size: 0.75rem; color: #94a3b8;">{{ post.created_at|time:"P" }}</p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p style="text-align: center; color: #94a3b8; padding: 2rem;">You haven't written a reflection yet. Start whenever you're ready.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
 
-            if (isCollapsed) {
-                content.style.maxHeight = content.scrollHeight + "px";
-            } else {
-                content.style.maxHeight = "0";
-            }
-        }
+            <!-- Right Column -->
+            <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+                <!-- Mood Tracker Real -->
+                <div class="luxe-card" style="padding: 2rem;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 1.5rem;">Emotional Evolution</h3>
+                    <div style="height: 150px; background: #f8fafc; border-radius: 12px; display: flex; align-items: flex-end; justify-content: space-around; padding: 1.5rem;">
+                        {% for mood in mood_history %}
+                        <div style="width: 20px; height: {{ mood }}0%; background: var(--emerald-main); border-radius: 4px; transition: height 1s ease;"></div>
+                        {% endfor %}
+                        
+                        {% for i in placeholder_range %}
+                        <div style="width: 20px; height: 10%; background: #e2e8f0; border-radius: 4px; opacity: 0.5;"></div>
+                        {% endfor %}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 1rem; color: #94a3b8; font-size: 0.75rem;">
+                        <span>Reflection History (Last 7)</span>
+                    </div>
+                </div>
 
-        // Quote functionality
-        const quotes = [
-            "Self-care is not a luxury. It's a necessity. Without it, we cannot be our best selves, mentally, emotionally, or physically.",
-            "The greatest wealth is to live content with little, for there is never want where the mind is satisfied.",
-            "Happiness is not something ready-made. It comes from your own actions."
-        ];
+                <!-- Upcoming Appointments Real -->
+                <div class="luxe-card" style="padding: 2rem;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 1.5rem;">Gentle Support</h3>
+                    {% if active_flagged_session %}
+                    <div style="background: #fef2f2; padding: 1.5rem; border-radius: 16px; border-left: 4px solid #ef4444;">
+                        <p style="font-weight: 700; color: #991b1b; margin-bottom: 0.2rem;">Review Pending</p>
+                        <p style="font-size: 0.8rem; color: #b91c1c; margin-bottom: 1rem;">Assigned to Dr. Charles Mudenge</p>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #991b1b; font-weight: 700;">
+                            <i class="fas fa-clock"></i> Checking your history...
+                        </div>
+                    </div>
+                    {% else %}
+                    <div style="background: #f0faf5; padding: 1.5rem; border-radius: 16px; border-left: 4px solid var(--emerald-main);">
+                        <p style="font-weight: 700; color: var(--emerald-deep); margin-bottom: 0.2rem;">No pending reviews</p>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 1rem;">Our consultants are here if you ever need a human heart to listen.</p>
+                        <a href="{% url 'chat' %}" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--emerald-main); font-weight: 700; text-decoration: none;">
+                            <i class="fas fa-stethoscope"></i> Request review in Chat
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
 
-        let currentQuoteIndex = 0;
-
-        function showQuote(index) {
-            const quoteText = document.getElementById('quote-text');
-            quoteText.innerText = quotes[index];
-        }
-
-        function nextQuote() {
-            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
-            showQuote(currentQuoteIndex);
-        }
-
-        // Initialize the first quote
-        document.addEventListener('DOMContentLoaded', () => {
-            showQuote(currentQuoteIndex);
-        });
-    </script>
-
-    <!-- Quote Card -->
-    <div class="quote-card">
-        <p>Quotes of the Day</p>
-        <h5 id="quote-text"></h5>
-        <div class="quote-controls">
-            <button onclick="nextQuote()">></button>
+                <!-- Recommended Resource -->
+                <div class="luxe-card" style="padding: 2rem; background: #fffbeb;">
+                    <h4 style="color: #b45309; margin-bottom: 0.8rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Peaceful Guide</h4>
+                    <p style="font-weight: 700; margin-bottom: 1rem;">Finding Calm in the Storm</p>
+                    <a href="#" style="color: #b45309; text-decoration: none; font-weight: 700; font-size: 0.85rem;">Read Guide <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
         </div>
-    </div>
+    </main>
+</div>
 
-</body>
-</html>
+<style>
+    .nav-container { display: none; }
+</style>
+{% endblock %}

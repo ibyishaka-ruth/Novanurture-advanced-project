@@ -1,188 +1,79 @@
+{% extends 'support/base.html' %}
 {% load static %}
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
-</head>
-<body>
-    <h1>Contact Us</h1>
-    <form action="{% url 'contact_us' %}" method="post">
-        {% csrf_token %}
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-
-        <label for="message">Message:</label>
-        <textarea id="message" name="message" required></textarea>
-
-        <button type="submit">Send Message</button>
-    </form>
-</body>
-</html> -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQ</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* Global Styles */
-body {
-    font-family: Arial, sans-serif;
-    color: #333;
-}
-.centered-paragraph {
-  text-align: center;
-  margin: 0 auto;
-}
-
-
-.container {
-    max-width: 1919px;
-    margin: 0 auto;
-    padding: 40px;
-}
-
-/* FAQ Section */
-.faq-section {
-    margin-top: 40px;
-}
-
-.faq-item {
-    border-bottom: 1px solid #ccc;
-    padding: 20px 0;
-}
-
-.faq-item h2 {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.faq-item p {
-    font-size: 16px;
-    line-height: 1.5;
-}
-
-/* Footer */
-.footer {
-    background-color:  rgb(34, 64, 74);
-    color: #fff;
-    padding: 40px;
-    display: flex;
-    justify-content: space-between;
-    margin-top: 40px;
-}
-
-.logo-section {
-    display: flex;
-    align-items: center;
-}
-
-.logo {
-    width: 50px;
-    height: 50px;
-    margin-right: 20px;
-}
-
-.logo-section p {
-    font-size: 16px;
-}
-
-.services-section,
-.contact-section,
-.links-section {
-    flex-basis: 25%;
-}
-
-.services-section h3,
-.contact-section h3,
-.links-section h3 {
-    font-size: 18px;
-    margin-bottom: 20px;
-}
-
-.services-section ul,
-.links-section ul {
-    list-style-type: none;
-}
-
-.services-section li,
-.links-section li {
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-
-.contact-section p {
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-</style>
-
-<body>
-    <p class="centered-paragraph">FAQ</p>
+{% block content %}
+<!-- Luxe Header -->
+<section style="background: radial-gradient(circle at top right, #f0faf5 0%, #ffffff 100%); padding: 180px 0 120px; text-align: center;">
     <div class="container">
-        <h1>Navigate the frequently asked questions across</h1>
-        <div class="faq-section">
-            <div class="faq-item">
-                <h2>When I post, isn't my information shared?</h2>
-                <p>Your privacy is our priority. Rest assured, any information you provide will remain confidential and will never be shared with third parties.</p>
+        <h4 style="color: var(--emerald-main); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1.5rem; font-weight: 700;">Concierge Service</h4>
+        <h1 style="font-size: 4rem; margin-bottom: 2rem;">How May We<br>Assist You?</h1>
+        <p style="color: #64748b; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Our dedicated concierge team is available to ensure your experience with Novanurture is seamless, private, and exceptional.</p>
+    </div>
+</section>
+
+<section style="padding: 100px 0;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 6rem; align-items: flex-start;">
+            <div class="reveal">
+                <div class="luxe-card" style="padding: 4rem;">
+                    <h2 style="margin-bottom: 3rem;">Inquiry Form</h2>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                            <div>
+                                <label style="display: block; font-weight: 700; margin-bottom: 0.8rem; color: var(--emerald-deep); font-family: 'Outfit';">Full Name</label>
+                                <input type="text" name="name" style="width: 100%; padding: 18px; border-radius: 20px; border: 1px solid #e2e8f0; font-family: inherit; background: #f8fafc;" placeholder="Enter your name" required>
+                            </div>
+                            <div>
+                                <label style="display: block; font-weight: 700; margin-bottom: 0.8rem; color: var(--emerald-deep); font-family: 'Outfit';">Email Address</label>
+                                <input type="email" name="email" style="width: 100%; padding: 18px; border-radius: 20px; border: 1px solid #e2e8f0; font-family: inherit; background: #f8fafc;" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 3rem;">
+                            <label style="display: block; font-weight: 700; margin-bottom: 0.8rem; color: var(--emerald-deep); font-family: 'Outfit';">Nature of Inquiry</label>
+                            <textarea name="message" rows="6" style="width: 100%; padding: 18px; border-radius: 20px; border: 1px solid #e2e8f0; font-family: inherit; background: #f8fafc; resize: none;" placeholder="How can our concierge assist you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-luxe btn-luxe-primary" style="width: 100%; padding: 22px; font-size: 1.1rem;">Submit Inquiry</button>
+                    </form>
+                </div>
             </div>
-            <div class="faq-item">
-                <h2>What if someone want to have a one-on-one consultancy</h2>
-                <p></p>
-            </div>
-            <div class="faq-item">
-                <h2>How can I benefit from working with a mental health consultant?</h2>
-                <p></p>
-            </div>
-            <div class="faq-item">
-                <h2>What types of issues can a mental health consultant help with?</h2>
-                <p></p>
-            </div>
-        </div>
-        <div class="footer">
-            <div class="logo-section">
-                <img src="{% static 'support/logo.png' %}" alt="NovaNurture" class="logo">
-                <p>Empowering Minds, Inspiring Hope</p>
-            </div>
-            <div class="services-section">
-                <h3>Services</h3>
-                <ul>
-                    <li>Freedom of speech</li>
-                    <li>Tour others lives</li>
-                    <li>Daily refreshment</li>
-                    <li>Interactive platform</li>
-                </ul>
-            </div>
-            <div class="contact-section">
-                <h3>Contact</h3>
-                <p>+250 784 610 058</p>
-                <p>mwizarora@nn.com</p>
-                <p>KN 812, Nyarirumbo</p>
-            </div>
-            <div class="links-section">
-                <h3>Links</h3>
-                <ul>
-                    <li>Privacy Policy</li>
-                    <li>Term Of Use</li>
-                </ul>
+            
+            <div class="reveal">
+                <div style="margin-bottom: 4rem;">
+                    <h3 style="margin-bottom: 2rem; font-size: 2rem;">Global Presence</h3>
+                    <p style="color: #64748b; margin-bottom: 2.5rem;">While our services are available globally through Mind AI, we maintain curated hubs for in-person consulting.</p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+                        <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                            <div style="color: var(--emerald-main); font-size: 1.5rem;"><i class="fas fa-map-pin"></i></div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem;">The Sanctuary - Headquarters</h4>
+                                <p style="color: #64748b; font-size: 0.95rem;">12 Excellence Plaza, London, W1S 1RR</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                            <div style="color: var(--emerald-main); font-size: 1.5rem;"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem;">Priority Support</h4>
+                                <p style="color: #64748b; font-size: 0.95rem;">+44 20 7946 0123</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                            <div style="color: var(--emerald-main); font-size: 1.5rem;"><i class="fas fa-envelope-open-text"></i></div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem;">Direct Concierge</h4>
+                                <p style="color: #64748b; font-size: 0.95rem;">concierge@novanurture.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: var(--emerald-deep); padding: 3rem; border-radius: var(--radius-lg); color: white;">
+                    <h4 style="color: var(--emerald-light); margin-bottom: 1rem;">Emergency Protocol</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8; line-height: 1.6;">If you are in immediate crisis, please contact your local emergency services or a dedicated 24/7 crisis hotline. Our concierge service is for administrative and clinical scheduling inquiries.</p>
+                </div>
             </div>
         </div>
     </div>
-</body>
-</html>
+</section>
+{% endblock %}

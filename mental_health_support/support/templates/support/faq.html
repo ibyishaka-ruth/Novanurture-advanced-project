@@ -1,24 +1,47 @@
-<!-- support/templates/support/faq.html -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQ</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
-</head>
-<body>
-    <h1>Frequently Asked Questions</h1>
-    <div class="faq">
-        <h2>Question 1: What is mental health support?</h2>
-        <p>Answer: Mental health support refers to services and resources that help individuals manage their mental health and emotional well-being.</p>
-        
-        <h2>Question 2: How can I seek help?</h2>
-        <p>Answer: You can seek help by contacting a mental health professional or reaching out to support groups.</p>
+{% extends 'support/base.html' %}
 
-        <h2>Question 3: What resources are available?</h2>
-        <p>Answer: There are various resources available, including hotlines, therapy, and online support groups.</p>
-        
+{% block content %}
+<!-- Page Header -->
+<section style="background: var(--primary-dark); padding: 60px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="color: white; font-size: 3rem;">Frequently Asked Questions</h1>
+        <p style="color: #a0c4b4; font-size: 1.1rem; margin-top: 1rem;">Find answers to common questions about our services and mental health support.</p>
     </div>
-</body>
-</html>
+</section>
+
+<section class="checkered-bg">
+    <div class="container" style="max-width: 900px;">
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="service-card" style="padding: 2rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">What is Novanurture?</h3>
+                <p>Novanurture is a premium mental health support platform that combines expert professional consulting with advanced AI tools to help you achieve better mental wellness.</p>
+            </div>
+            
+            <div class="service-card" style="padding: 2rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Is my information confidential?</h3>
+                <p>Absolutely. We use industry-standard encryption and prioritize your privacy above all else. Your interactions with Mind AI are anonymous and secure.</p>
+            </div>
+            
+            <div class="service-card" style="padding: 2rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">How does Mind AI work?</h3>
+                <p>Mind AI uses advanced natural language processing to listen to your thoughts, provide reflections, and guide you through daily mental health exercises based on proven therapeutic techniques.</p>
+            </div>
+            
+            <div class="service-card" style="padding: 2rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Can I talk to a real doctor?</h3>
+                <p>Yes! We have a network of over 150+ expert doctors and consultants available for personalized sessions. You can book an appointment through your dashboard.</p>
+            </div>
+            
+            <div class="service-card" style="padding: 2rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">What should I do in case of an emergency?</h3>
+                <p>If you are experiencing a mental health crisis, please contact your local emergency services or a crisis hotline immediately. Novanurture is a support platform and not a replacement for emergency medical services.</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Still have questions?</p>
+            <a href="{% url 'contact_us' %}" class="btn btn-primary">Contact Our Support Team</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

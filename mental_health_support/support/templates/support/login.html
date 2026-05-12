@@ -1,86 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVANURTURE</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'support/style.css' %}">
-    <style>
-        body {
-            background-color: rgb(33, 63, 73);
-            display: flex;
-            justify-content: center; 
-            align-items: center;
-            height: 100vh; 
-            margin: 0;
-        }
-        .container {
-            display: flex;
-            flex-direction: row; 
-            align-items:center; 
-            gap: 60px; 
-        }
-        .inputs {
-            padding: 20px;
-            background-color: rgb(88, 104, 110);
-            border-radius: 15px;
-            width: 70vh;
-           
+{% extends 'support/base.html' %}
+{% load static %}
+
+{% block content %}
+<section style="min-height: 100vh; display: flex; background: white; overflow: hidden;">
+    <!-- Left: Immersive Sanctuary Side -->
+    <div style="flex: 1.1; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 6rem; background: var(--grad-deep); color: white;">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; background-image: url('{% static 'support/hero_emerald.png' %}'); background-size: cover; background-position: center; mix-blend-mode: overlay;"></div>
+        
+        <div class="reveal" style="position: relative; z-index: 2;">
+            <a href="{% url 'home' %}" style="text-decoration: none; display: flex; align-items: center; gap: 12px; margin-bottom: 5rem;">
+                <img src="{% static 'support/logo.png' %}" alt="Logo" style="height: 35px; filter: brightness(0) invert(1);">
+                <span style="font-family: 'Outfit'; font-weight: 800; font-size: 1.6rem; color: white; letter-spacing: 2px;">NOVANURTURE</span>
+            </a>
             
-        }
-        label {
-            color: antiquewhite; 
-            display: inline-block; 
-            margin-right: 10px;
-        }
-        input {
-            background-color: rgb(88, 104, 110); 
-            color: antiquewhite; 
-            border: 1px solid rgb(162, 173, 178);
-            border-radius: 5px;
-            padding: 10px; 
-            width: calc(100% - 22px); 
-        }
-        input::placeholder {
-            color: rgb(146, 160, 165); 
-        }
-        .photo img {
-            width: 450px; 
-            height: 450px; 
-        }
-        button {
-            background-color: rgb(165, 217, 208);
-            width: 100%;
-            border-radius: 10px;
-            padding: 16px;
-            border: none; 
-            cursor: pointer; 
-        }
-    </style>
-</head>
-<body>
-    
-    <div class="container">
-        <div class="photo" style="text-align:left;">
-            <img src="{% static 'support/login guy.png' %}" alt="logo">
+            <h1 style="color: white; font-size: 4.5rem; line-height: 1; margin-bottom: 2rem; letter-spacing: -3px; font-weight: 800;">Peace starts<br><span style="color: var(--emerald-light);">with a breath.</span></h1>
+            <p style="font-size: 1.3rem; opacity: 0.8; max-width: 450px; line-height: 1.6; font-weight: 300;">Return to your private sanctuary. A space crafted for clarity, resilience, and your personal evolution.</p>
         </div>
 
-        <div class="inputs">
-            <p style="color: antiquewhite; font-size: large; font-weight: bold;">Login</p>
-            <p style="font-family: 'Times New Roman', Times, serif; color: antiquewhite;">Welcome on board with us</p>
-            <form method="POST" action="{% url 'login' %}">
-                {% csrf_token %}
-                <label for="email">Email:</label>
-                <input type="email" name="email" placeholder="Enter your email" required>
-                <br><br>
-                <label for="password">Password:</label>
-                <input type="password" name="password" placeholder="Enter your password" required>
-                <br><br>
-                <button type="submit">Login</button>
-            </form>
-            <p style="color: white;text-align: center;">New to Logo?Register Here</p>
+        <div class="reveal" style="position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 3rem;">
+            <div style="display: flex; gap: 3rem;">
+                <div>
+                    <h3 style="color: white; font-size: 2rem; margin-bottom: 0.5rem;">24/7</h3>
+                    <p style="font-size: 0.8rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px;">AI Guidance</p>
+                </div>
+                <div>
+                    <h3 style="color: white; font-size: 2rem; margin-bottom: 0.5rem;">100%</h3>
+                    <p style="font-size: 0.8rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px;">Clinical Privacy</p>
+                </div>
+            </div>
         </div>
     </div>
-</body>
-</html>
+
+    <!-- Right: Minimalist Form Side -->
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 4rem; background: #ffffff;">
+        <div class="reveal" style="width: 100%; max-width: 420px;">
+            <div style="margin-bottom: 4rem;">
+                <h2 style="font-size: 3rem; margin-bottom: 1rem; color: var(--emerald-deep); letter-spacing: -1.5px;">Welcome back</h2>
+                <p style="color: var(--slate-600); font-size: 1.1rem;">Sign in to continue your mindfulness journey.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="padding: 1rem; border-radius: 12px; margin-bottom: 2rem; background: {% if message.tags == 'error' %}#fef2f2; color: #991b1b; border: 1px solid #fecaca;{% else %}#f0fdf4; color: #166534; border: 1px solid #bbf7d0;{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.8rem; color: var(--emerald-deep); font-family: 'Outfit'; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px;">Member Email</label>
+                    <input type="email" name="email" style="width: 100%; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; font-family: inherit; transition: var(--transition); background: #f8fafc;" placeholder="name@example.com" required>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+                        <label style="font-weight: 700; color: var(--emerald-deep); font-family: 'Outfit'; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px;">Secure Key</label>
+                        <a href="#" style="color: var(--emerald-main); text-decoration: none; font-size: 0.8rem; font-weight: 700;">Forgot?</a>
+                    </div>
+                    <input type="password" name="password" style="width: 100%; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; font-family: inherit; transition: var(--transition); background: #f8fafc;" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-luxe btn-luxe-primary" style="width: 100%; padding: 22px; font-size: 1.1rem; margin-top: 1rem;">Access My Sanctuary</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <p style="color: var(--slate-600); font-size: 0.95rem;">Not a member yet? <a href="{% url 'register' %}" style="color: var(--emerald-deep); font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--emerald-main);">Join the Evolution</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @media (max-width: 1024px) {
+        section > div:first-child { display: none !important; }
+        section { background: var(--grad-calm) !important; }
+        .reveal { width: 100% !important; max-width: 450px !important; margin: 0 auto; }
+    }
+    input:focus {
+        outline: none;
+        border-color: var(--emerald-main) !important;
+        background: white !important;
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.08);
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}

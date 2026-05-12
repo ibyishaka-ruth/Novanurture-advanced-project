@@ -1,190 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVANURTURE</title>
-    {% load static %}
-  
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        body {
-            display: flex;
-            margin: 0;
-            height: 100vh;
-        }
+{% extends 'support/base.html' %}
+{% load static %}
 
-        /* Sidebar (Left) */
-        .whole {
-            background-color: rgb(34, 64, 74);
-            width: 18%;
-            color: white;
-            padding: 20px 10px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+{% block title %}Community Sanctuary | Novanurture{% endblock %}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+{% block content %}
+<div class="dash-wrapper">
+    <!-- Dashboard Sidebar -->
+    <aside class="dash-sidebar">
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--emerald-main); letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Sanctuary Access</h4>
+        </div>
+        <nav class="dash-nav">
+            <a href="{% url 'userdash' %}" class="dash-nav-item">
+                <i class="fas fa-th-large"></i> Overview
+            </a>
+            <a href="{% url 'chat' %}" class="dash-nav-item">
+                <i class="fas fa-comment-dots"></i> Mind AI Chat
+            </a>
+            <a href="{% url 'reflect' %}" class="dash-nav-item">
+                <i class="fas fa-brain"></i> My Reflections
+            </a>
+            <a href="{% url 'post' %}" class="dash-nav-item active">
+                <i class="fas fa-users"></i> Community
+            </a>
+            <a href="#" class="dash-nav-item">
+                <i class="fas fa-calendar-check"></i> Appointments
+            </a>
+            <a href="#" class="dash-nav-item" style="margin-top: auto; color: #ef4444;">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </a>
+        </nav>
+    </aside>
 
-        /* Main Content Area */
-        .main-content {
-            flex: 1; /* Take remaining space */
-            display: flex;
-            flex-direction: column; /* Stack elements vertically */
-            justify-content: flex-start; /* Align items to the start */
-            align-items: center; /* Center items horizontally */
-            background-color: #f5f5f5;
-            padding: 30px;
-        }
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+    <!-- Main Content Area -->
+    <main class="dash-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Community Sanctuary</h1>
+                <p style="color: #64748b;">Share your journey, find strength in others, and grow together.</p>
+            </div>
+            <a href="{% url 'reflect' %}" class="btn-luxe btn-luxe-primary" style="display: block;">Share a Reflection</a>
+        </div>
 
-        .menu-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 20px;
-            cursor: pointer;
-            padding: 12px 16px;
-            border-radius: 5px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            text-decoration: none; /* Remove underline from links */
-            color: white; /* Text color for links */
-        }
+        <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem;">
+            {% for post in posts %}
+            <div class="luxe-card" style="padding: 2.5rem; display: flex; gap: 2rem; align-items: flex-start;">
+                <div style="width: 60px; height: 60px; border-radius: 50%; background: #f0faf5; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <img src="{% static 'support/anony.png' %}" alt="Profile" style="width: 40px; height: 40px;">
+                </div>
+                <div style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+                        <h4 style="font-size: 1.1rem; color: var(--emerald-deep);">@{{ post.user.username }}</h4>
+                        <span style="font-size: 0.8rem; color: #94a3b8;">{{ post.created_at|timesince }} ago</span>
+                    </div>
+                    <p style="color: #4b5563; line-height: 1.6; font-size: 1.05rem;">{{ post.text }}</p>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 2rem; color: #94a3b8; font-size: 0.9rem;">
+                        <span><i class="far fa-heart"></i> Support</span>
+                        <span><i class="far fa-comment"></i> Reflect</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="luxe-card" style="text-align: center; padding: 5rem;">
+                <div style="font-size: 4rem; color: #f1f5f9; margin-bottom: 2rem;">
+                    <i class="fas fa-users-slash"></i>
+                </div>
+                <h3>No posts yet</h3>
+                <p style="color: #94a3b8; margin-top: 1rem;">Be the first to share a reflection with the community.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
 
-        .menu-item:hover {
-            background-color: rgba(165, 217, 208, 0.4);
-        }
-
-        .menu-item i {
-            font-size: 20px;
-        }
-
-        .menu-item.active {
-            background-color: rgb(165, 217, 208);
-            color: rgb(34, 64, 74);
-            font-weight: bold;
-        }
-
-        .container {
-    max-width: 800px;
-    width: 100%;
-    padding: 30px;
-    background-color: white;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-    border-radius: 10px;
-}
-
-
-    .post {
-    display: flex;
-    align-items: center;
-    margin-bottom: 30px;
+<style>
+    .nav-container { 
+        position: absolute; 
+        background: transparent; 
+        box-shadow: none; 
+        border: none;
+        backdrop-filter: none;
     }
-
-    .post-image {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 20px;
-}
-
-     .post-content {
-    flex: 1;
-}
-
-
-    .post-username {
-      font-weight: bold;
-      margin-bottom: 5px;
-    }
-
-    .post-text {
-      color: #555;
-      line-height: 1.5;
-    }
+    .nav-links, .btn-luxe:not(.btn-luxe-primary) { display: none; }
+    .brand { color: var(--emerald-deep) !important; }
 </style>
-</head>
-<body>
-    <div class="whole">
-        <div class="logo">
-            <img src="{% static 'support/logo.png' %}" alt="logo" width="60" height="45">
-            <p>Novanurture</p>
-        </div>
-        <div class="menu">
-            <a href="{% url 'userdash' %}" class="menu-item active" onclick="setActive(this)">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
-            </a>
-            <a href="{% url 'reflect' %}" class="menu-item" onclick="setActive(this)">
-                <i class="fas fa-brain"></i>
-                <span>Reflection</span>
-            </a>
-            <a href="{% url 'post' %}" class="menu-item" onclick="setActive(this)">
-                <i class="fas fa-pen"></i>
-                <span>Post</span>
-            </a>
-        </div>
-    </div>
-    <div>
-       
-</div>
-<div class="main-content">
-<div class="container">
-    {% for post in posts %}
-    <div class="post">
-        <img src="{% static 'support/anony.png' %}" alt="Profile Picture" class="post-image">
-        <div class="post-content">
-            <div class="post-username">@{{ post.user.username }}</div>
-            <div class="post-text">{{ post.text }}</div>
-        </div>
-    </div>
-    {% endfor %}
-</div>
-</div>
-
-<script>
-// Fetch the posts from the server and display them
-fetchAndDisplayPosts();
-
-async function fetchAndDisplayPosts() {
-    try {
-        const response = await fetch('{% url "get_posts" %}');
-        const posts = await response.json();
-
-        const container = document.querySelector('.container');
-        posts.forEach(post => {
-            const postElement = createPostElement(post);
-            container.appendChild(postElement);
-        });
-    } catch (error) {
-        console.error('Error fetching posts:', error);
-    }
-}
-
-function createPostElement(post) {
-    const postElement = document.createElement('div');
-    postElement.classList.add('post');
-
-    postElement.innerHTML = `
-        <img src="{% static 'support/anony.png' %}" alt="Profile Picture" class="post-image">
-        <div class="post-content">
-            <div class="post-username">@${post.user.username}</div>
-            <div class="post-text">${post.text}</div>
-        </div>
-    `;
-
-    return postElement;
-}
-</script>
-</body>
-</html>
+{% endblock %}

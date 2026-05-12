@@ -1,99 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>About Us</title>
-    {% load static %} 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #ffffff; /* Light background for contrast */
-            margin: 0;
-            padding: 20px;
-        }
+{% extends 'support/base.html' %}
+{% load static %}
 
-        .container {
-            display: flex; /* Use Flexbox for horizontal layout */
-            justify-content: center; /* Center the items horizontally */
-            flex-wrap: wrap; /* Allow wrapping to the next line if needed */
-            gap: 20px; /* Space between the cards */
-        }
-
-        .freedom {
-            border: 1px solid #BFBFBF; /* Gray border */
-            background-color: #ffffff; /* White background for the card */
-            padding: 20px; /* Space inside the card */
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); /* Shadow for depth */
-            max-width: 300px; /* Maximum width for each card */
-            flex: 1; /* Allow cards to grow and shrink */
-            min-width: 150px; /* Minimum width for responsive design */
-            height: 40vh;
-            align-items: center;
-        }
-
-        img {
-            display: block; /* Center the image */
-            margin: 0 auto; /* Center the image */
-        }
-
-        h3 {
-            text-align: center; /* Center the heading */
-            color: #333; /* Darker text color */
-        }
-
-        p {
-            text-align: center; /* Center the paragraph text */
-            color: #666; /* Lighter text color */
-        }
-        .refreshment{
-            background-color: rgb(31,58,68);
-            padding-top: 70px;
-            height: 50vh;
-            border-radius: 7%;
-        }
-        .refreshment p,h3{
-            color:white ;
-            padding-top: 20px;
-            
-        }
-        .quote{
-            width: 100%;
-            background-color:rgb(31,58,68) ;
-            height: 15vh;
-        }
-        .quote p{
-            color: white;
-            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-        }
-    </style>
-</head>
-<body>
-    <h1 style="text-align: center;">About</h1>
+{% block content %}
+<!-- Luxe Header -->
+<section style="background: var(--emerald-deep); padding: 180px 0 120px; color: white; text-align: center; position: relative; overflow: hidden;">
+    <div style="background: radial-gradient(circle, var(--emerald-main) 0%, transparent 70%); width: 600px; height: 600px; position: absolute; top: -300px; left: 50%; transform: translateX(-50%); opacity: 0.2; filter: blur(60px);"></div>
     <div class="container">
-        <div class="freedom">
-            <img src="{% static 'support/freedom.png' %}" alt="logo" width="60" height="45">
-            <h3>Freedom of Speech</h3>
-            <p>Speak openly about mental health <br> your voice can break the silence and 
-            <br> inspire hope.</p>
-        </div>
-        <div class="refreshment">
-            <img src="{% static 'support/daily.png' %}" alt="logo" width="60" height="45">
-            <h3>Daily Refreshment</h3>
-            <p>Take a moment each day to refresh your mind <br> small breaks lead to big improvements in
-            <br>well being</p>
-        </div>
-        <div class="freedom">
-            <img src="{% static 'support/tours.png' %}" alt="logo" width="60" height="45">
-            <h3>Tour others life</h3>
-            <p>Walk in someone's shoes understanding<br> other's experiences fosters empathy, 
-            <br>compassion and deeper connections</p>
-        </div>
+        <h4 style="color: var(--emerald-light); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1.5rem; font-weight: 700;">Our Philosophy</h4>
+        <h1 style="color: white; font-size: 4rem; margin-bottom: 2rem;">Redefining the<br>Standard of Care</h1>
+        <p style="color: #a0c4b4; font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Novanurture was founded on the belief that mental wellness requires a fusion of high-end clinical science and advanced technological empathy.</p>
     </div>
-    <div class="quote">
-        <p>"Self care is not a luxury.it's a necessity.Without it,<br>
-        We cannot be our best selves,mentally,emotionally,
-    <br>Or physically "</p>
+</section>
 
+<!-- Values Section -->
+<section style="padding: 120px 0;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;">
+            <div class="reveal">
+                <h2 style="font-size: 3rem; margin-bottom: 2rem;">Elevating the<br>Human Experience</h2>
+                <p style="color: #64748b; font-size: 1.1rem; margin-bottom: 2rem;">We don't just treat symptoms; we nurture the whole person. Our approach is designed for those who seek the highest caliber of support, discretion, and results.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                        <div style="color: var(--emerald-main); font-size: 1.5rem;"><i class="fas fa-gem"></i></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem;">Uncompromising Quality</h4>
+                            <p style="color: #64748b; font-size: 0.95rem;">Only the most distinguished professionals join our concierge network.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                        <div style="color: var(--emerald-main); font-size: 1.5rem;"><i class="fas fa-fingerprint"></i></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem;">Personalized Precision</h4>
+                            <p style="color: #64748b; font-size: 0.95rem;">Every journey is unique, crafted specifically for your neurological and emotional needs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal">
+                <img src="{% static 'support/refle.PNG' %}" alt="Philosophy" style="width: 100%; border-radius: var(--radius-xl); box-shadow: 0 40px 80px rgba(0,0,0,0.15);">
+            </div>
+        </div>
     </div>
-</body>
-</html>
+</section>
+
+<!-- Mission Statement -->
+<section style="background: #f8fafc; padding: 120px 0;">
+    <div class="container" style="text-align: center;">
+        <div class="luxe-card" style="max-width: 900px; margin: 0 auto; background: white;">
+            <h3 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--emerald-deep);">Our Mission</h3>
+            <p style="font-size: 1.4rem; font-style: italic; color: #475569; line-height: 1.8;">"To provide a world-class sanctuary where technology and humanity meet to foster profound emotional evolution and lasting mental resilience."</p>
+            <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 1rem; align-items: center;">
+                <div style="width: 50px; height: 1px; background: #cbd5e1;"></div>
+                <span style="font-family: 'Outfit'; font-weight: 700; color: var(--emerald-main); letter-spacing: 2px;">NOVANURTURE FOUNDATION</span>
+                <div style="width: 50px; height: 1px; background: #cbd5e1;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

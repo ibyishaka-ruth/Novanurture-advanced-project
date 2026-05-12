@@ -1,124 +1,128 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVANURTURE - Chat</title>
-    {% load static %}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        body {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            margin: 0;
-        }
-        .chat-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background-color: #f4f4f4;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        .chat-box {
-            flex: 1;
-            overflow-y: auto;
-            padding: 10px;
-            background: white;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-        .input-container {
-            display: flex;
-        }
-        .input-container input {
-            flex: 1;
-            padding: 10px;
-            margin-right: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        .input-container button {
-            padding: 10px;
-            background-color: rgb(34, 64, 74);
-            color: white;
-            border: none;
-            border-radius: 5px;
-        }
-        .message {
-            margin: 10px 0;
-        }
-        .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 1; 
-            left: 0;
-            top: 0;
-            width: 100%; 
-            height: 100%; 
-            overflow: auto; 
-            background-color: rgba(0,0,0,0.4); 
-        }
-        .modal-content {
-            background-color: rgb(34, 64, 74);
-            color: white;
-            margin: 15% auto; 
-            padding: 20px;
-            border-radius: 8px;
-            width: 80%; 
-        }
-        .close {
-            color: #fff; /* Close button color */
-            float: right;
-            font-size: 28px;
-            cursor: pointer;
-        }
-        .close:hover {
-            color: rgb(165, 217, 208); /* Hover color for close button */
-        }
-    </style>
-</head>
-<body>
+{% extends 'support/base.html' %}
+{% load static %}
 
-    <div class="chat-container">
-        <h2>Chat with Us</h2>
-        <button onclick="openModal()" style="padding: 10px; background-color: rgb(34, 64, 74); color: white; border: none; border-radius: 5px;">Open Chatbot</button>
-        <div class="chat-box" id="chat-box">
-          
+{% block title %}Mind AI | Novanurture{% endblock %}
+
+{% block content %}
+<div class="dash-wrapper">
+    <!-- Dashboard Sidebar -->
+    <aside class="dash-sidebar">
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--emerald-main); letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Sanctuary Access</h4>
         </div>
-    </div>
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <h2>Cody AI Chatbot</h2>
-            <iframe
-                src="https://embed.cody.bot/9d54bf22-8e62-4c98-8a90-ad00912fe731"
-                title="Cody AI Chatbot"
-                style="border: 0; width: 100%; height: 600px; border-radius: 5px;"
-                scrolling="no"
-                frameBorder="1"
-                allowFullScreen
-            ></iframe>
+        <nav class="dash-nav">
+            <a href="{% url 'userdash' %}" class="dash-nav-item">
+                <i class="fas fa-th-large"></i> Overview
+            </a>
+            <a href="{% url 'chat' %}" class="dash-nav-item active">
+                <i class="fas fa-comment-dots"></i> Mind AI Chat
+            </a>
+            <a href="{% url 'reflect' %}" class="dash-nav-item">
+                <i class="fas fa-brain"></i> My Reflections
+            </a>
+            <a href="{% url 'post' %}" class="dash-nav-item">
+                <i class="fas fa-users"></i> Community
+            </a>
+            <a href="#" class="dash-nav-item">
+                <i class="fas fa-calendar-check"></i> Appointments
+            </a>
+            <a href="{% url 'logout' %}" class="dash-nav-item" style="margin-top: auto; color: #ef4444;">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dash-content">
+        <div style="margin-bottom: 3rem;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Mind AI Companion</h1>
+            <p style="color: #64748b;">A specialized clinical AI trained to guide you through emotional exploration.</p>
         </div>
-    </div>
 
-    <script>
-        function openModal() {
-            document.getElementById('modal').style.display = 'block';
-        }
+        <div class="luxe-card" style="padding: 0; overflow: hidden; height: 700px; display: flex; flex-direction: column; background: white; border: 1px solid #e2e8f0; box-shadow: 0 30px 60px rgba(0,0,0,0.05);">
+            <!-- Chat Header -->
+            <div style="padding: 1.5rem 2.5rem; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; background: #f8fafc;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 12px; height: 12px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981;"></div>
+                    <span style="font-weight: 700; color: var(--emerald-deep);">Mind AI Assistant <span style="font-weight: 400; color: #94a3b8; font-size: 0.8rem; margin-left: 10px;">(Emotional Specialist)</span></span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1.5rem;">
+                    <form action="{% url 'userdash' %}" method="POST" style="margin: 0;">
+                        {% csrf_token %}
+                        <input type="hidden" name="flag_session" value="{{ session.id }}">
+                        <button type="submit" class="btn-luxe btn-luxe-outline" style="padding: 8px 16px; font-size: 0.8rem; border-color: #ef4444; color: #ef4444;">Request Doctor Review</button>
+                    </form>
+                </div>
+            </div>
 
-        function closeModal() {
-            document.getElementById('modal').style.display = 'none';
-        }
+            <!-- Custom Chat Messages Area -->
+            <div id="chat-messages" style="flex: 1; padding: 2.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem; background: #ffffff;">
+                <div style="background: #f0faf5; padding: 1.2rem 1.8rem; border-radius: 20px 20px 20px 4px; align-self: flex-start; max-width: 80%; color: #064e3b; line-height: 1.5;">
+                    Hello. I am Mind AI. I am here to help you explore your emotions and find mental clarity. How are you feeling in this moment?
+                </div>
+            </div>
 
-        // Close modal when clicking outside of the modal content
-        window.onclick = function(event) {
-            const modal = document.getElementById('modal');
-            if (event.target === modal) {
-                closeModal();
-            }
+            <!-- Chat Input Area -->
+            <div style="padding: 2rem 2.5rem; background: #f8fafc; border-top: 1px solid #f1f5f9;">
+                <div style="display: flex; gap: 1rem; background: white; padding: 0.5rem; border-radius: 20px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
+                    <input type="text" id="user-input" style="flex: 1; padding: 12px 20px; border: none; outline: none; font-family: inherit; font-size: 1rem;" placeholder="Share your thoughts...">
+                    <button onclick="sendMessage()" style="background: var(--emerald-main); color: white; border: none; width: 50px; height: 50px; border-radius: 15px; cursor: pointer; transition: var(--transition);">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p style="font-size: 0.75rem; color: #94a3b8; text-align: center; margin-top: 1rem;">Focused strictly on emotional wellness. General queries will be redirected to mental health topics.</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .nav-container { display: none; }
+</style>
+
+<script>
+    async function sendMessage() {
+        const input = document.getElementById('user-input');
+        const message = input.value.trim();
+        if (!message) return;
+
+        // Add user message to UI
+        const chatArea = document.getElementById('chat-messages');
+        const userDiv = document.createElement('div');
+        userDiv.style.cssText = "background: var(--emerald-deep); color: white; padding: 1.2rem 1.8rem; border-radius: 20px 20px 4px 20px; align-self: flex-end; max-width: 80%; line-height: 1.5;";
+        userDiv.textContent = message;
+        chatArea.appendChild(userDiv);
+        input.value = '';
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+        // Call Mind AI Backend
+        try {
+            const response = await fetch('{% url "mind_ai_chat" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({ message: message })
+            });
+            const data = await response.json();
+            
+            // Add AI response to UI
+            const aiDiv = document.createElement('div');
+            aiDiv.style.cssText = "background: #f0faf5; padding: 1.2rem 1.8rem; border-radius: 20px 20px 20px 4px; align-self: flex-start; max-width: 80%; color: #064e3b; line-height: 1.5;";
+            aiDiv.textContent = data.reply;
+            chatArea.appendChild(aiDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        } catch (error) {
+            console.error('Error:', error);
         }
-    </script>
-</body>
-</html>
+    }
+
+    // Allow Enter key to send
+    document.getElementById('user-input').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+</script>
+{% endblock %}
